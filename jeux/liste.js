@@ -67,4 +67,17 @@ const JEUX = [
       <circle cx="20" cy="90" r="13" fill="#e2711d"/><circle cx="140" cy="92" r="13" fill="#e0459b"/></svg>`,
     ...Choisi,
   },
+  {
+    nom: '7 secondes',
+    description: 'Culture générale facile, mais réponds vite ou bois.',
+    minimum: 2,
+    teinte: '#a8470a',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <circle cx="80" cy="64" r="47" fill="#d9660f"/>
+      <rect x="70" y="6" width="20" height="10" rx="4" fill="#1a0d26"/><path d="M80 14v10M114 24l8 8" stroke="#1a0d26" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="80" cy="64" r="39" fill="#fff3e0" stroke="#1a0d26" stroke-width="6"/><path d="M80 64V31a33 33 0 0 1 31 44z" fill="#d3203c"/>
+      <g stroke="#1a0d26" stroke-width="4" stroke-linecap="round"><path d="M80 33v5M80 90v5M49 64h5M106 64h5"/><path d="M80 64l19 7" stroke-width="5"/></g><circle cx="80" cy="64" r="6" fill="#1a0d26"/>
+      <g font-family="Dela, sans-serif" font-size="30" fill="#ffd34d"><text x="8" y="52">?</text><text x="132" y="102">!</text></g></svg>`,
+    ...SeptSecondes,
+  },
 ];

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -104,6 +104,16 @@
   <section id="uc-boutons" class="commandes scene-boutons"></section>
 </main>
 
+<main id="ecran-sept-secondes" class="ecran" hidden>
+  <header class="barre">
+    <div><button class="petit" data-menu>← Menu</button></div>
+    <button class="rond" id="q7-voir-regles" aria-label="Voir les règles">?</button>
+    <button class="petit" id="q7-terminer">Terminer</button>
+  </header>
+  <section id="q7-contenu" class="scene"></section>
+  <section id="q7-boutons" class="commandes scene-boutons"></section>
+</main>
+
 <main id="ecran-choisi" class="ecran" hidden>
   <header class="barre"><h1>Choisi !</h1><button class="petit" data-menu>← Menu</button></header>
   <section id="choisi-zone">
@@ -175,6 +185,21 @@
   </form>
 </dialog>
 
+<dialog id="q7-regles" aria-labelledby="q7-titre-regles">
+  <form method="dialog">
+    <h2 id="q7-titre-regles">7 secondes</h2>
+    <ul>
+      <li>Chacun son tour prend le téléphone et répond à une question de culture générale.</li>
+      <li>Tu as <b>7 secondes</b> pour lire la question et toucher une des 4 réponses.</li>
+      <li><b>Bonne réponse</b> : tu ne bois pas.</li>
+      <li><b>Erreur ou temps écoulé</b> : tu bois 2 gorgées.</li>
+      <li>Ouvrir les règles ou le menu en pleine question l'annule : tu en auras une autre.</li>
+      <li>Tu peux toujours passer tes gorgées.</li>
+    </ul>
+    <button class="btn violet">Compris</button>
+  </form>
+</dialog>
+
 <dialog id="confirmer" aria-labelledby="confirmer-texte">
   <form method="dialog">
     <h2 id="confirmer-texte"></h2>
@@ -186,19 +211,22 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=6"></script>
-<script src="jeux/purple/dessin.js?v=6"></script>
-<script src="jeux/purple/ecran.js?v=6"></script>
-<script src="jeux/code-rouge/cartes.js?v=6"></script>
-<script src="jeux/code-rouge/regles.js?v=6"></script>
-<script src="jeux/code-rouge/ecran.js?v=6"></script>
-<script src="jeux/choisi/ecran.js?v=6"></script>
-<script src="jeux/undercover/mots.js?v=6"></script>
-<script src="jeux/undercover/regles.js?v=6"></script>
-<script src="jeux/undercover/ecran.js?v=6"></script>
+<script src="jeux/purple/regles.js?v=7"></script>
+<script src="jeux/purple/dessin.js?v=7"></script>
+<script src="jeux/purple/ecran.js?v=7"></script>
+<script src="jeux/code-rouge/cartes.js?v=7"></script>
+<script src="jeux/code-rouge/regles.js?v=7"></script>
+<script src="jeux/code-rouge/ecran.js?v=7"></script>
+<script src="jeux/choisi/ecran.js?v=7"></script>
+<script src="jeux/undercover/mots.js?v=7"></script>
+<script src="jeux/undercover/regles.js?v=7"></script>
+<script src="jeux/undercover/ecran.js?v=7"></script>
+<script src="jeux/sept-secondes/questions.js?v=7"></script>
+<script src="jeux/sept-secondes/regles.js?v=7"></script>
+<script src="jeux/sept-secondes/ecran.js?v=7"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=6"></script>
+<script src="jeux/liste.js?v=7"></script>
 </body>
 </html>
