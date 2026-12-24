@@ -80,4 +80,16 @@ const JEUX = [
       <g font-family="Dela, sans-serif" font-size="30" fill="#ffd34d"><text x="8" y="52">?</text><text x="132" y="102">!</text></g></svg>`,
     ...SeptSecondes,
   },
+  {
+    nom: 'Loup-garou',
+    description: 'La nuit, un loup rôde. Le téléphone mène le jeu.',
+    minimum: 4,
+    teinte: '#34406b',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <circle cx="80" cy="54" r="48" fill="#ffe7cb"/><g fill="#f3c9a4"><circle cx="52" cy="34" r="7"/><circle cx="110" cy="40" r="5"/></g>
+      <path d="M0 112V92l18-20 12 14 14-22 16 26h40l16-26 14 22 12-14 18 20v20z" fill="#1c2444"/>
+      <path d="M44 22 62 40h36l18-18 3 42-14 26-25 22-25-22-14-26z" fill="#4a5470"/><path d="M49 34l10 9-8 11zM111 34l-10 9 8 11z" fill="#d3203c"/>
+      <path d="M80 56l22 30-22 24-22-24z" fill="#dfe3ee"/><path d="M56 60l17 6q-3 8-10 7-6-2-7-13zM104 60l-17 6q3 8 10 7 6-2 7-13z" fill="#ffd34d"/><path d="M72 84h16l-8 9z" fill="#1a0d26"/></svg>`,
+    ...LoupGarou,
+  },
 ];

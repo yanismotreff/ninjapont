@@ -57,17 +57,7 @@ const Undercover = (() => {
     secret(partie.rang, 'C\'est retenu, cacher', avancer(Regles.carteVue), 'Personne d\'autre ne doit voir l\'écran.');
   }
 
-  function grille(indices, faire, numeros) {
-    const g = element('div', 'suspects');
-    indices.forEach((i, k) => {
-      const b = element('button');
-      b.append(portrait(partie.joueurs[i]), element('span', '', partie.joueurs[i].nom));
-      if (numeros) b.append(element('span', 'ordre', String(k + 1)));
-      b.onclick = () => faire(i, b, g);
-      g.append(b);
-    });
-    return g;
-  }
+  const grille = (indices, faire, numeros) => grilleNinjas(partie.joueurs, indices, faire, numeros);
 
   // Chacun donne un indice, dans l'ordre
   function indices() {

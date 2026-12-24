@@ -82,6 +82,18 @@ function portrait(joueur) {
   e.innerHTML = dessiner(joueur);
   return e;
 }
+// Une grille de ninjas à toucher. « indices » : les numéros des joueurs à montrer.
+function grilleNinjas(joueurs, indices, faire, numeros) {
+  const g = element('div', 'suspects');
+  indices.forEach((i, k) => {
+    const b = element('button');
+    b.append(portrait(joueurs[i]), element('span', '', joueurs[i].nom));
+    if (numeros) b.append(element('span', 'ordre', String(k + 1)));
+    b.onclick = () => faire(i, b, g);
+    g.append(b);
+  });
+  return g;
+}
 // Remplit un écran de jeu : le contenu au milieu, les boutons en bas
 function remplirScene(jeu, contenu, boutons) {
   $(jeu + '-contenu').replaceChildren(...contenu);

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -102,6 +102,16 @@
   </header>
   <section id="uc-contenu" class="scene" aria-live="polite"></section>
   <section id="uc-boutons" class="commandes scene-boutons"></section>
+</main>
+
+<main id="ecran-loup-garou" class="ecran" hidden>
+  <header class="barre">
+    <div><button class="petit" data-menu>← Menu</button></div>
+    <button class="rond" id="lg-voir-regles" aria-label="Voir les règles">?</button>
+    <button class="petit" id="lg-terminer">Terminer</button>
+  </header>
+  <section id="lg-contenu" class="scene"></section>
+  <section id="lg-boutons" class="commandes scene-boutons"></section>
 </main>
 
 <main id="ecran-sept-secondes" class="ecran" hidden>
@@ -200,6 +210,23 @@
   </form>
 </dialog>
 
+<dialog id="lg-regles" aria-labelledby="lg-titre-regles">
+  <form method="dialog">
+    <h2 id="lg-titre-regles">Loup-garou</h2>
+    <ul>
+      <li><b>Le but</b> : le village doit éliminer tous les loups. Les loups gagnent quand ils sont aussi nombreux que les autres.</li>
+      <li><b>La nuit</b> : on se passe le téléphone. Chacun voit son rôle et fait un choix en secret, même les villageois.</li>
+      <li><b>Loups-garous</b> : ils se connaissent et choisissent une victime. S'ils ne sont pas d'accord, la plus visée est dévorée.</li>
+      <li><b>Voyante</b> : elle découvre un rôle chaque nuit.</li>
+      <li><b>Sorcière</b> : une potion pour protéger, une pour tuer. Une seule par nuit.</li>
+      <li><b>Chasseur</b> : s'il meurt, il élimine quelqu'un.</li>
+      <li><b>Le jour</b> : le téléphone annonce les morts, vous débattez et vous votez.</li>
+      <li>Un joueur éliminé boit 2 gorgées. Les perdants en boivent 3. Tu peux toujours passer les tiennes.</li>
+    </ul>
+    <button class="btn violet">Compris</button>
+  </form>
+</dialog>
+
 <dialog id="confirmer" aria-labelledby="confirmer-texte">
   <form method="dialog">
     <h2 id="confirmer-texte"></h2>
@@ -211,22 +238,24 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=7"></script>
-<script src="jeux/purple/dessin.js?v=7"></script>
-<script src="jeux/purple/ecran.js?v=7"></script>
-<script src="jeux/code-rouge/cartes.js?v=7"></script>
-<script src="jeux/code-rouge/regles.js?v=7"></script>
-<script src="jeux/code-rouge/ecran.js?v=7"></script>
-<script src="jeux/choisi/ecran.js?v=7"></script>
-<script src="jeux/undercover/mots.js?v=7"></script>
-<script src="jeux/undercover/regles.js?v=7"></script>
-<script src="jeux/undercover/ecran.js?v=7"></script>
-<script src="jeux/sept-secondes/questions.js?v=7"></script>
-<script src="jeux/sept-secondes/regles.js?v=7"></script>
-<script src="jeux/sept-secondes/ecran.js?v=7"></script>
+<script src="jeux/purple/regles.js?v=8"></script>
+<script src="jeux/purple/dessin.js?v=8"></script>
+<script src="jeux/purple/ecran.js?v=8"></script>
+<script src="jeux/code-rouge/cartes.js?v=8"></script>
+<script src="jeux/code-rouge/regles.js?v=8"></script>
+<script src="jeux/code-rouge/ecran.js?v=8"></script>
+<script src="jeux/choisi/ecran.js?v=8"></script>
+<script src="jeux/undercover/mots.js?v=8"></script>
+<script src="jeux/undercover/regles.js?v=8"></script>
+<script src="jeux/undercover/ecran.js?v=8"></script>
+<script src="jeux/sept-secondes/questions.js?v=8"></script>
+<script src="jeux/sept-secondes/regles.js?v=8"></script>
+<script src="jeux/sept-secondes/ecran.js?v=8"></script>
+<script src="jeux/loup-garou/regles.js?v=8"></script>
+<script src="jeux/loup-garou/ecran.js?v=8"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=7"></script>
+<script src="jeux/liste.js?v=8"></script>
 </body>
 </html>
