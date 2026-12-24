@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c0f2a">
+<meta name="robots" content="noindex">
+<title>Ninjapont</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="ecran-age" class="ecran centre" hidden>
+  <div class="duo" id="ninjas-accueil" aria-hidden="true"></div>
+  <h1>Ninjapont</h1>
+  <p id="texte-age">Un jeu de soirée réservé aux adultes. As-tu 18 ans ou plus ?</p>
+  <div class="pile-boutons" id="boutons-age">
+    <button class="btn violet" id="age-oui">Oui, j'ai 18 ans ou plus</button>
+    <button class="btn discret" id="age-non">Non</button>
+  </div>
+</main>
+
+<main id="ecran-joueurs" class="ecran" hidden>
+  <header class="barre"><h1>Ninjapont</h1><button class="rond" data-regles aria-label="Voir les règles">?</button></header>
+  <p class="aide" id="aide-joueurs"></p>
+  <ol id="liste"></ol>
+  <button class="btn contour" id="ajouter">+ Ajouter un ninja</button>
+  <button class="lien" id="tout-supprimer">Supprimer tous les ninjas</button>
+  <footer class="bas">
+    <button class="btn contour" id="continuer" hidden>Reprendre la partie en cours</button>
+    <button class="btn violet" id="jouer">Jouer</button>
+  </footer>
+</main>
+
+<main id="ecran-jeu" class="ecran" hidden>
+  <header class="barre">
+    <div class="actif"><span id="jeu-avatar"></span><div><h2 id="jeu-nom"></h2><p id="jeu-progres"></p></div></div>
+    <button class="rond" data-regles aria-label="Voir les règles">?</button>
+    <button class="petit" id="terminer">Terminer</button>
+  </header>
+  <section class="table">
+    <div id="cartes"></div>
+    <p id="message" role="status"></p>
+    <p class="tas"><strong id="tas-nombre">0</strong> <span id="tas-mot"></span></p>
+  </section>
+  <section id="choix" class="commandes">
+    <button class="btn clair" id="passer" hidden></button>
+    <div class="grille3">
+      <button class="btn rouge" data-choix="rouge">Rouge</button>
+      <button class="btn noir" data-choix="noir">Noir</button>
+      <button class="btn violet" data-choix="purple">Purple</button>
+    </div>
+    <div class="grille2">
+      <button class="btn contour" data-choix="plus">Plus</button>
+      <button class="btn contour" data-choix="moins">Moins</button>
+    </div>
+  </section>
+  <section id="perdu" class="commandes" hidden>
+    <h2 id="perdu-titre"></h2>
+    <button class="btn rouge" id="bu">C'est bu, je rejoue</button>
+    <button class="btn discret" id="sans-boire">Je passe mes gorgées</button>
+  </section>
+</main>
+
+<main id="ecran-bilan" class="ecran" hidden>
+  <h1>Le bilan</h1>
+  <ul id="bilan"></ul>
+  <footer class="bas">
+    <button class="btn violet" id="rejouer">Rejouer avec les mêmes</button>
+    <button class="btn contour" id="changer">Changer les ninjas</button>
+  </footer>
+</main>
+
+<dialog id="editeur" aria-labelledby="titre-editeur">
+  <form method="dialog">
+    <h2 id="titre-editeur"></h2>
+    <div class="apercu"><span id="apercu"></span><button type="button" class="btn contour" id="hasard">Au hasard</button></div>
+    <label for="nom">Nom</label>
+    <input id="nom" maxlength="12" autocomplete="off" enterkeyhint="done">
+    <fieldset><legend>Tenue</legend><div class="options" id="opt-couleur"></div></fieldset>
+    <fieldset><legend>Yeux</legend><div class="options" id="opt-yeux"></div></fieldset>
+    <fieldset><legend>Accessoire</legend><div class="options" id="opt-accessoire"></div></fieldset>
+    <div class="grille2">
+      <button type="button" class="btn discret" id="annuler">Annuler</button>
+      <button type="submit" class="btn violet" id="valider">C'est prêt</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="regles" aria-labelledby="titre-regles">
+  <form method="dialog">
+    <h2 id="titre-regles">Les règles</h2>
+    <ul>
+      <li><b>Rouge</b> ou <b>noir</b> : devine la couleur de la prochaine carte.</li>
+      <li><b>Purple</b> : on tire 2 cartes, il faut une rouge et une noire.</li>
+      <li><b>Plus</b> ou <b>moins</b> : compare avec la dernière carte du tas. Même valeur, c'est perdu. L'as est la plus forte.</li>
+      <li><b>Bonne réponse</b> : les cartes vont dans le tas. Chaque carte vaut 1 gorgée.</li>
+      <li><b>2 bonnes réponses, ou 1 purple</b> : tu peux passer la main. Le tas reste pour le suivant.</li>
+      <li><b>Erreur</b> : tu bois tout le tas, il repart à zéro et tu rejoues.</li>
+      <li>Tu peux toujours passer tes gorgées, sans pénalité.</li>
+    </ul>
+    <button class="btn violet">Compris</button>
+  </form>
+</dialog>
+
+<dialog id="confirmer" aria-labelledby="confirmer-texte">
+  <form method="dialog">
+    <h2 id="confirmer-texte"></h2>
+    <div class="grille2">
+      <button class="btn discret" value="non">Non</button>
+      <button class="btn rouge" value="oui">Oui</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="jeu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
