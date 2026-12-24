@@ -11,9 +11,16 @@ const Purple = (() => {
   const garderPartie = () => memoire.ecrire('partie', partie);
   function lancer() { partie = Jeu.nouvellePartie(ninjas); garderPartie(); afficherJeu(); }
 
+  const coin = (c, bas) => `<div class="coin${bas}">${Jeu.nom(c)}<i>${SIGNES[c.couleur]}\uFE0E</i></div>`;
+  // Valet, dame et roi sont des ninjas
+  const FIGURES = { 11: ['normal', 'bandeau'], 12: ['clin', 'oreilles'], 13: ['fache', 'couronne'] };
+  function motif(c) {
+    const f = FIGURES[c.valeur];
+    return f ? dessiner({ couleur: Jeu.estRouge(c) ? 'rouge' : 'violet', yeux: f[0], accessoire: f[1] }) : SIGNES[c.couleur] + '\uFE0E';
+  }
   function dessinerCartes(anime) {
     $('cartes').innerHTML = partie.tirees.length
-      ? partie.tirees.map(c => `<div class="carte${anime ? ' tourne' : ''}"><div class="face${Jeu.estRouge(c) ? ' r' : ''}"><div><b>${Jeu.nom(c)}</b><i>${SIGNES[c.couleur]}\uFE0E</i></div></div><div class="dos">${ETOILE}</div></div>`).join('')
+      ? partie.tirees.map(c => `<div class="carte${anime ? ' tourne' : ''}"><div class="face${Jeu.estRouge(c) ? ' r' : ''}">${coin(c, '')}<div class="motif">${motif(c)}</div>${coin(c, ' bas')}</div><div class="dos">${ETOILE}</div></div>`).join('')
       : `<div class="carte"><div class="dos">${ETOILE}</div></div>`;
   }
   function afficherJeu(message = '') {

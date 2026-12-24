@@ -7,33 +7,12 @@ const CodeRouge = (() => {
   const garder = () => memoire.ecrire('partie-code-rouge', partie);
   function lancer() { partie = Regles.nouvellePartie(ninjas, CARTES_CODE_ROUGE); garder(); afficher(); }
 
-  // Petits outils pour fabriquer l'écran
-  function element(balise, classe, texte) {
-    const e = document.createElement(balise);
-    if (classe) e.className = classe;
-    if (texte) e.textContent = texte;
-    return e;
-  }
-  function action(classe, texte, faire) {
-    const b = element('button', 'btn ' + classe, texte);
-    b.onclick = faire;
-    return b;
-  }
-  function portrait(joueur) {
-    const e = element('div', 'cr-portrait');
-    e.innerHTML = dessiner(joueur);
-    return e;
-  }
   function carte(numero) {
-    const e = element('div', 'cr-carte');
-    e.append(element('span', '', 'J\'ai déjà…'), element('strong', '', CARTES_CODE_ROUGE[numero]));
+    const e = element('div', 'fiche');
+    e.append(element('span', '', 'J\'ai déjà...'), element('strong', '', CARTES_CODE_ROUGE[numero]));
     return e;
   }
-  function remplir(contenu, boutons) {
-    $('cr-contenu').replaceChildren(...contenu);
-    $('cr-boutons').replaceChildren(...boutons);
-    window.scrollTo(0, 0);
-  }
+  const remplir = (contenu, boutons) => remplirScene('cr', contenu, boutons);
   const avancer = etape => () => { etape(partie); garder(); afficher(); };
 
   function afficher() {
@@ -67,12 +46,12 @@ const CodeRouge = (() => {
   }
   function compter(n) {
     if (n) {
-      remplir([element('p', 'cr-compte', String(n))], []);
+      remplir([element('p', 'compte', String(n))], []);
       minuterie = setTimeout(() => compter(n - 1), 1000);
       return;
     }
     remplir([
-      element('p', 'cr-choc', 'Code rouge !'),
+      element('p', 'choc', 'Code rouge !'),
       element('p', 'aide', 'Buvez maintenant si c\'est votre cas. Pas un mot, pas un indice.'),
     ], [action('clair', 'Commencer l\'enquête', avancer(Regles.enqueter))]);
   }
@@ -85,7 +64,7 @@ const CodeRouge = (() => {
       Regles.accuser(partie, choisie); garder(); afficher();
     });
     accuser.disabled = true;
-    const liste = element('div', 'cr-table');
+    const liste = element('div', 'choix-liste');
     for (const numero of partie.table) {
       const qui = Regles.proprietaire(partie, numero);
       const b = element('button', '', CARTES_CODE_ROUGE[numero]);
@@ -102,8 +81,8 @@ const CodeRouge = (() => {
       };
       liste.append(b);
     }
-    const tete = element('div', 'cr-tete'), texte = element('div');
-    texte.append(element('h2', '', `Quelle est la carte de ${j.nom}\u00a0?`), element('p', 'aide', 'Les autres décident ensemble. J\'ai déjà…'));
+    const tete = element('div', 'tete'), texte = element('div');
+    texte.append(element('h2', '', `Quelle est la carte de ${j.nom}\u00a0?`), element('p', 'aide', 'Les autres décident ensemble. J\'ai déjà...'));
     tete.append(portrait(j), texte);
     remplir([tete, liste], [accuser]);
   }
@@ -115,7 +94,7 @@ const CodeRouge = (() => {
     const grille = partie.resultats[i];
     remplir([
       portrait(j),
-      element('p', 'cr-choc', grille ? 'Grillé !' : 'Raté !'),
+      element('p', 'choc', grille ? 'Grillé !' : 'Raté !'),
       element('h2', '', grille ? `${j.nom} re-boit un shooter` : `Les ${autres} autres boivent une punition`),
       element('p', 'aide', grille ? 'Vous avez trouvé la bonne carte.' : `Ce n'était pas la carte de ${j.nom}. La vraie reste secrète jusqu'à la fin de la manche.`),
     ], [action('clair', dernier ? 'Révéler toutes les cartes' : 'Suspect suivant', avancer(Regles.suivant))]);
@@ -123,7 +102,7 @@ const CodeRouge = (() => {
 
   // Fin de la manche : on montre tout
   function revelation() {
-    const liste = element('ul', 'cr-revelation');
+    const liste = element('ul', 'revelation');
     partie.joueurs.forEach((j, i) => {
       const li = element('li'), p = element('p');
       p.append(element('strong', '', `${j.nom} : ${partie.resultats[i] ? 'carte trouvée' : 'bluff réussi'}`),

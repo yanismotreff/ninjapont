@@ -28,7 +28,7 @@ const Choisi = (() => {
     const pret = doigts.size >= 2;
     zone.classList.toggle('attente', pret);
     if (pret) {
-      dire('Ne bougez plus…', `${doigts.size} doigts posés`);
+      dire('Ne bougez plus...', `${doigts.size} doigts posés`);
       minuterie = setTimeout(tirer, ATTENTE);
     } else if (doigts.size) dire('Encore un doigt', 'Il en faut au moins 2.');
     else recommencer();

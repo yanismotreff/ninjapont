@@ -3,7 +3,7 @@
 // Pour ajouter un jeu :
 //   1. crée son dossier, par exemple jeux/imposteur/
 //   2. ajoute son écran (<main id="ecran-..." class="ecran" hidden>) et ses scripts dans index.html
-//   3. copie un bloc { ... } ci-dessous et change les textes
+//   3. copie un bloc { ... } ci-dessous et change les textes, la teinte et l'image
 //
 // « minimum » est le nombre de ninjas qu'il faut pour jouer (0 si le jeu s'en passe).
 //
@@ -14,34 +14,57 @@
 const JEUX = [
   {
     nom: 'Rouge, noir ou purple',
-    description: 'Devine la prochaine carte, ou bois tout le tas.',
+    description: 'Devine la carte, ou bois tout le tas.',
     minimum: 2,
-    icone: `<svg viewBox="0 0 100 100" aria-hidden="true">
-      <g stroke="#fffaf2" stroke-width="4">
-        <rect x="30" y="20" width="40" height="58" rx="7" fill="#d3203c" transform="rotate(-20 50 95)"/>
-        <rect x="30" y="20" width="40" height="58" rx="7" fill="#08050c"/>
-        <rect x="30" y="20" width="40" height="58" rx="7" fill="#8437ec" transform="rotate(20 50 95)"/>
-      </g></svg>`,
+    teinte: '#5b21b0',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <circle cx="80" cy="66" r="50" fill="#7a3bdc"/>
+      <g stroke="#1a0d26" stroke-width="2.5">
+        <rect x="54" y="20" width="52" height="76" rx="7" fill="#d3203c" transform="rotate(-24 80 130)"/>
+        <rect x="54" y="20" width="52" height="76" rx="7" fill="#0b0611" stroke="#fff3e0" transform="rotate(24 80 130)"/>
+        <rect x="54" y="16" width="52" height="76" rx="7" fill="#fff3e0"/></g>
+      <path d="M80 30l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#8437ec"/><circle cx="80" cy="54" r="4.5" fill="#fff3e0"/></svg>`,
     ...Purple,
   },
   {
     nom: 'Code rouge',
-    description: 'Bois en silence, bluffe et ne te fais pas griller.',
+    description: 'Bois en silence et ne te fais pas griller.',
     minimum: 3,
-    icone: `<svg viewBox="0 0 100 100" aria-hidden="true">
-      <rect x="22" y="10" width="56" height="80" rx="9" fill="#d3203c" stroke="#fffaf2" stroke-width="4"/>
-      <path d="M52 24c3 13 17 18 17 34a19 19 0 0 1-38 0c0-9 5-14 9-19 1 5 3 7 6 8 3-7 2-15 6-23z" fill="#ffd34d"/>
-      <path d="M50 53c2 6 8 8 8 14a8 8 0 0 1-16 0c0-6 6-8 8-14z" fill="#fffaf2"/></svg>`,
+    teinte: '#a5162f',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <circle cx="80" cy="62" r="48" fill="#d3203c"/>
+      <path d="M84 4c5 18 26 25 26 48a30 30 0 0 1-60 0c0-14 9-21 14-30 2 8 5 11 9 13 5-10 4-21 11-31z" fill="#ff9d3c"/>
+      <path d="M81 32c3 10 13 14 13 26a14 14 0 0 1-28 0c0-10 11-14 15-26z" fill="#ffd34d"/>
+      <path d="M52 56h56l-8 48a5 5 0 0 1-5 4H65a5 5 0 0 1-5-4z" fill="#fff3e0" opacity=".55"/>
+      <path d="M55 72h50l-5 31a5 5 0 0 1-5 4H65a5 5 0 0 1-5-4z" fill="#7d1029"/><path d="M52 56h56" stroke="#fff3e0" stroke-width="4" stroke-linecap="round"/></svg>`,
     ...CodeRouge,
   },
   {
+    nom: 'Undercover',
+    description: 'Un mot chacun, un menteur parmi vous.',
+    minimum: 3,
+    teinte: '#0b6350',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <path d="M80-10 138 112H22z" fill="#ffe7cb" opacity=".22"/>
+      <g fill="#084a3c"><circle cx="30" cy="84" r="27"/><circle cx="130" cy="84" r="27"/></g>
+      <g fill="#05231f"><rect x="11" y="74" width="38" height="17" rx="8"/><rect x="111" y="74" width="38" height="17" rx="8"/></g>
+      <g fill="#b0d8cc"><circle cx="23" cy="82" r="4"/><circle cx="37" cy="82" r="4"/><circle cx="123" cy="82" r="4"/><circle cx="137" cy="82" r="4"/></g>
+      <circle cx="80" cy="76" r="35" fill="#d3203c"/><rect x="54" y="66" width="52" height="24" rx="12" fill="#0b0611"/>
+      <path d="M59 72l17 6q-2 9-9 8-7-2-8-14zM101 72l-17 6q2 9 9 8 7-2 8-14z" fill="#fff"/>
+      <path d="M36 50q44-14 88 0l-3 6q-41-12-82 0z" fill="#1a0d26"/><path d="M54 47c2-20 6-29 15-29 5 0 7 4 11 4s6-4 11-4c9 0 13 9 15 29q-26-7-52 0z" fill="#1a0d26"/>
+      <path d="M54 46q26-7 52 0v-7q-26-7-52 0z" fill="#ffd34d"/></svg>`,
+    ...Undercover,
+  },
+  {
     nom: 'Choisi !',
-    description: 'Posez tous un doigt sur l\'écran. Un seul sera choisi.',
+    description: 'Tous un doigt sur l\'écran, un seul est pris.',
     minimum: 0,
-    icone: `<svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="24" cy="28" r="13" fill="#2277e0"/><circle cx="78" cy="24" r="13" fill="#148a5b"/>
-      <circle cx="20" cy="76" r="13" fill="#e2711d"/><circle cx="82" cy="78" r="13" fill="#e0459b"/>
-      <circle cx="51" cy="51" r="21" fill="#d3203c" stroke="#fffaf2" stroke-width="6"/></svg>`,
+    teinte: '#1d4aa8',
+    image: `<svg viewBox="0 0 160 112" aria-hidden="true">
+      <g fill="none" stroke="#fff3e0"><circle cx="80" cy="60" r="46" opacity=".3" stroke-width="3"/><circle cx="80" cy="60" r="36" opacity=".6" stroke-width="4"/></g>
+      <circle cx="80" cy="60" r="25" fill="#ffd34d"/><path d="M80 43l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#1a0d26"/>
+      <circle cx="22" cy="30" r="13" fill="#d3203c"/><circle cx="138" cy="26" r="13" fill="#148a5b"/>
+      <circle cx="20" cy="90" r="13" fill="#e2711d"/><circle cx="140" cy="92" r="13" fill="#e0459b"/></svg>`,
     ...Choisi,
   },
 ];

@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c0f2a">
+<meta name="theme-color" content="#160a24">
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-<main id="ecran-age" class="ecran centre" hidden>
-  <div class="duo" id="ninjas-accueil" aria-hidden="true"></div>
-  <h1>Ninjapont</h1>
+<main id="ecran-age" class="ecran" hidden>
+  <div class="pont" id="age-pont"><h1>Ninjapont</h1></div>
   <p id="texte-age">Un jeu de soirée réservé aux adultes. As-tu 18 ans ou plus ?</p>
   <div class="pile-boutons" id="boutons-age">
     <button class="btn violet" id="age-oui">Oui, j'ai 18 ans ou plus</button>
@@ -22,8 +21,8 @@
 </main>
 
 <main id="ecran-menu" class="ecran" hidden>
-  <h1>Ninjapont</h1>
-  <button id="menu-ninjas"><span id="menu-avatars"></span><span id="menu-ninjas-texte"></span></button>
+  <div class="pont" id="menu-pont"><h1>Ninjapont</h1></div>
+  <button class="btn clair" id="menu-ninjas"></button>
   <h2>Choisis un jeu</h2>
   <ul id="menu-jeux"></ul>
 </main>
@@ -86,8 +85,18 @@
     <button class="rond" id="cr-voir-regles" aria-label="Voir les règles">?</button>
     <button class="petit" id="cr-terminer">Terminer</button>
   </header>
-  <section id="cr-contenu" aria-live="polite"></section>
-  <section id="cr-boutons" class="commandes"></section>
+  <section id="cr-contenu" class="scene" aria-live="polite"></section>
+  <section id="cr-boutons" class="commandes scene-boutons"></section>
+</main>
+
+<main id="ecran-undercover" class="ecran" hidden>
+  <header class="barre">
+    <div><button class="petit" data-menu>← Menu</button></div>
+    <button class="rond" id="uc-voir-regles" aria-label="Voir les règles">?</button>
+    <button class="petit" id="uc-terminer">Terminer</button>
+  </header>
+  <section id="uc-contenu" class="scene" aria-live="polite"></section>
+  <section id="uc-boutons" class="commandes scene-boutons"></section>
 </main>
 
 <main id="ecran-choisi" class="ecran" hidden>
@@ -146,6 +155,21 @@
   </form>
 </dialog>
 
+<dialog id="uc-regles" aria-labelledby="uc-titre-regles">
+  <form method="dialog">
+    <h2 id="uc-titre-regles">Undercover</h2>
+    <ul>
+      <li><b>Les civils</b> ont tous le même mot. <b>L'undercover</b> a un mot proche, mais personne ne lui dit que c'est lui. <b>Mister White</b> n'a pas de mot.</li>
+      <li><b>Les indices</b> : à tour de rôle, chacun dit un seul mot en rapport avec le sien.</li>
+      <li><b>Le vote</b> : tout le monde désigne un suspect. Le plus visé est éliminé, montre son rôle et boit 2 gorgées.</li>
+      <li><b>Mister White éliminé</b> peut encore gagner s'il devine le mot des civils.</li>
+      <li><b>Les civils gagnent</b> quand tous les infiltrés sont éliminés. <b>Les infiltrés gagnent</b> quand il ne reste qu'un civil.</li>
+      <li>Les perdants boivent 3 gorgées. Tu peux toujours passer les tiennes.</li>
+    </ul>
+    <button class="btn violet">Compris</button>
+  </form>
+</dialog>
+
 <dialog id="confirmer" aria-labelledby="confirmer-texte">
   <form method="dialog">
     <h2 id="confirmer-texte"></h2>
@@ -157,15 +181,18 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=4"></script>
-<script src="jeux/purple/ecran.js?v=4"></script>
-<script src="jeux/code-rouge/cartes.js?v=4"></script>
-<script src="jeux/code-rouge/regles.js?v=4"></script>
-<script src="jeux/code-rouge/ecran.js?v=4"></script>
-<script src="jeux/choisi/ecran.js?v=4"></script>
+<script src="jeux/purple/regles.js?v=5"></script>
+<script src="jeux/purple/ecran.js?v=5"></script>
+<script src="jeux/code-rouge/cartes.js?v=5"></script>
+<script src="jeux/code-rouge/regles.js?v=5"></script>
+<script src="jeux/code-rouge/ecran.js?v=5"></script>
+<script src="jeux/choisi/ecran.js?v=5"></script>
+<script src="jeux/undercover/mots.js?v=5"></script>
+<script src="jeux/undercover/regles.js?v=5"></script>
+<script src="jeux/undercover/ecran.js?v=5"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=4"></script>
+<script src="jeux/liste.js?v=5"></script>
 </body>
 </html>

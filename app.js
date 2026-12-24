@@ -33,6 +33,8 @@ function dessiner(n) {
   const [derriere, devant] = ACCESSOIRES[n.accessoire] || ACCESSOIRES.aucun;
   return `<svg viewBox="-2 -6 104 108" aria-hidden="true">${derriere}
     <circle cx="50" cy="54" r="38" fill="${TENUES[n.couleur] || TENUES.violet}"/>
+    <path d="M88 54a38 38 0 0 1-73 15q34 20 62-3 9-8 9-23 2 5 2 11z" fill="#08050c" opacity=".22"/>
+    <path d="M24 34q8-11 21-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
     <rect x="18" y="39" width="64" height="30" rx="15" fill="#08050c"/>${YEUX[n.yeux] || YEUX.normal}${devant}</svg>`;
 }
 const NOMS = ['Shuriken', 'Sushi', 'Wasabi', 'Katana', 'Ramen', 'Mochi', 'Ninjason', 'Sensei', 'Kung-Flou', 'Tofu', 'Furtif', 'Gyoza', 'Panda', 'Saké', 'Maki', 'Tempura'];
@@ -48,6 +50,7 @@ let jeuChoisi = null;   // le jeu à lancer après la création des ninjas
 
 function montrer(nom) {
   for (const e of document.querySelectorAll('.ecran')) e.hidden = e.id !== 'ecran-' + nom;
+  document.body.dataset.ecran = nom;   // change l'ambiance de couleur
   window.scrollTo(0, 0);
 }
 function demander(texte) {
@@ -62,28 +65,62 @@ function demander(texte) {
 for (const b of document.querySelectorAll('[data-menu]')) b.onclick = afficherMenu;
 const gorgees = n => `${n} gorgée${n > 1 ? 's' : ''}`;
 
+// ---------- Outils pour fabriquer les écrans ----------
+function element(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+function action(classe, texte, faire) {
+  const b = element('button', 'btn ' + classe, texte);
+  b.onclick = faire;
+  return b;
+}
+function portrait(joueur) {
+  const e = element('div', 'portrait');
+  e.innerHTML = dessiner(joueur);
+  return e;
+}
+// Remplit un écran de jeu : le contenu au milieu, les boutons en bas
+function remplirScene(jeu, contenu, boutons) {
+  $(jeu + '-contenu').replaceChildren(...contenu);
+  $(jeu + '-boutons').replaceChildren(...boutons);
+  window.scrollTo(0, 0);
+}
+// Pose les ninjas sur le pont, en suivant son arrondi
+function dessinerPont(id, liste) {
+  for (const n of $(id).querySelectorAll('.ninja')) n.remove();
+  const pas = Math.min(.17, .84 / liste.length), taille = Math.min(18, pas * 112);
+  liste.forEach((n, i) => {
+    const x = .5 + (i - (liste.length - 1) / 2) * pas;
+    const e = element('span', 'ninja');
+    e.innerHTML = dessiner(n);
+    e.style.width = taille + '%';
+    e.style.left = x * 100 - taille / 2 + '%';
+    e.style.bottom = (35 + 260 * x * (1 - x)) / 4 - taille * .08 + '%';
+    e.firstChild.style.animationDelay = -i * .7 + 's';
+    $(id).append(e);
+  });
+}
+
 // ---------- Menu d'accueil ----------
 // Les cartes sont créées toutes seules à partir de la liste dans jeux/liste.js
 function afficherMenu() {
   $('menu-jeux').replaceChildren(...JEUX.map(jeu => {
-    const li = document.createElement('li');
-    const b = bouton('carte-jeu', '', '', () => choisirJeu(jeu));
-    b.removeAttribute('aria-label');
-    const icone = document.createElement('span'), texte = document.createElement('span');
-    const nom = document.createElement('strong'), detail = document.createElement('span');
-    icone.className = 'icone'; icone.innerHTML = jeu.icone;
-    nom.textContent = jeu.nom; detail.textContent = jeu.description;
-    texte.append(nom, detail);
-    if (jeu.partieEnCours()) {
-      const e = document.createElement('em');
-      e.textContent = 'Partie en cours';
-      texte.append(e);
-    }
-    b.append(icone, texte); li.append(b);
+    const li = element('li'), b = element('button', 'carte-jeu');
+    const image = element('span', 'image'), texte = element('span', 'texte');
+    b.style.setProperty('--teinte', jeu.teinte);
+    image.innerHTML = jeu.image;
+    texte.append(element('strong', '', jeu.nom), element('span', '', jeu.description));
+    b.append(image, texte);
+    if (jeu.partieEnCours()) b.append(element('em', '', 'Partie en cours'));
+    b.onclick = () => choisirJeu(jeu);
+    li.append(b);
     return li;
   }));
-  $('menu-avatars').innerHTML = ninjas.map(dessiner).join('');
-  $('menu-ninjas-texte').textContent = ninjas.length ? 'Modifier les ninjas' : 'Créer vos ninjas';
+  dessinerPont('menu-pont', ninjas);
+  $('menu-ninjas').textContent = ninjas.length ? 'Modifier les ninjas' : 'Créer vos ninjas';
   montrer('menu');
 }
 $('menu-ninjas').onclick = () => afficherJoueurs();
@@ -104,11 +141,12 @@ async function choisirJeu(jeu) {
 }
 
 // ---------- 18 ans ----------
-$('ninjas-accueil').innerHTML = [
+const NINJAS_ACCUEIL = [
   { couleur: 'rouge', yeux: 'fache', accessoire: 'bandeau' },
   { couleur: 'violet', yeux: 'normal', accessoire: 'sabre' },
   { couleur: 'bleu', yeux: 'clin', accessoire: 'chapeau' },
-].map(dessiner).join('');
+];
+dessinerPont('age-pont', NINJAS_ACCUEIL);
 $('age-oui').onclick = () => { memoire.ecrire('majeur', true); afficherMenu(); };
 $('age-non').onclick = () => {
   $('texte-age').textContent = 'Désolé, ce jeu est réservé aux adultes. À plus tard !';
