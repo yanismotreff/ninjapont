@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -44,11 +44,16 @@
     <button class="rond" id="voir-regles" aria-label="Voir les règles">?</button>
     <button class="petit" id="terminer">Terminer</button>
   </header>
-  <div class="actif"><span id="jeu-avatar"></span><div><h2 id="jeu-nom"></h2><p id="jeu-progres"></p></div></div>
+  <div class="actif">
+    <span id="jeu-avatar"></span>
+    <div class="qui"><h2 id="jeu-nom"></h2><p><span id="jeu-etoiles" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z"/></svg><svg viewBox="0 0 100 100"><path d="M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z"/></svg></span><span id="jeu-progres"></span></p></div>
+    <div class="pioche"><span id="pioche-dos"></span><p><b id="pioche-nombre"></b> cartes</p></div>
+  </div>
   <section class="table">
-    <div id="cartes"></div>
+    <div id="cartes" role="img"></div>
     <p id="message" role="status"></p>
-    <p class="tas"><strong id="tas-nombre">0</strong> <span id="tas-mot"></span></p>
+    <div id="verres" aria-hidden="true"></div>
+    <p class="tas" id="tas"><strong id="tas-nombre">0</strong> <span id="tas-mot"></span></p>
   </section>
   <section id="choix" class="commandes">
     <button class="btn clair" id="passer" hidden></button>
@@ -181,18 +186,19 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=5"></script>
-<script src="jeux/purple/ecran.js?v=5"></script>
-<script src="jeux/code-rouge/cartes.js?v=5"></script>
-<script src="jeux/code-rouge/regles.js?v=5"></script>
-<script src="jeux/code-rouge/ecran.js?v=5"></script>
-<script src="jeux/choisi/ecran.js?v=5"></script>
-<script src="jeux/undercover/mots.js?v=5"></script>
-<script src="jeux/undercover/regles.js?v=5"></script>
-<script src="jeux/undercover/ecran.js?v=5"></script>
+<script src="jeux/purple/regles.js?v=6"></script>
+<script src="jeux/purple/dessin.js?v=6"></script>
+<script src="jeux/purple/ecran.js?v=6"></script>
+<script src="jeux/code-rouge/cartes.js?v=6"></script>
+<script src="jeux/code-rouge/regles.js?v=6"></script>
+<script src="jeux/code-rouge/ecran.js?v=6"></script>
+<script src="jeux/choisi/ecran.js?v=6"></script>
+<script src="jeux/undercover/mots.js?v=6"></script>
+<script src="jeux/undercover/regles.js?v=6"></script>
+<script src="jeux/undercover/ecran.js?v=6"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=5"></script>
+<script src="jeux/liste.js?v=6"></script>
 </body>
 </html>
