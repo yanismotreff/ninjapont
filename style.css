@@ -63,7 +63,7 @@ b, strong { font-weight: 800; }
 .grille3 .btn { min-height: 76px; padding-inline: 4px; font: 400 1.08rem/1.1 var(--titre); }
 
 /* Le pont, avec les ninjas dessus */
-.pont { position: relative; flex: none; margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; aspect-ratio: 480/400; background: url(images/pont.svg?v=8) center bottom/cover; }
+.pont { position: relative; flex: none; margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; aspect-ratio: 480/400; background: url(images/pont.svg?v=9) center bottom/cover; }
 .pont::after { content: ""; position: absolute; inset: auto 0 -1px; height: 13%; background: linear-gradient(transparent, var(--fond)); }
 .pont h1 { position: absolute; top: max(14px, 5%); left: 0; right: 0; text-align: center; font-size: clamp(2.5rem, 12.5vw, 3.7rem); line-height: 1; text-shadow: 0 4px 0 #a5162f; }
 .pont .ninja { position: absolute; }
@@ -250,6 +250,10 @@ body[data-ecran=loup-garou] .fiche > span { color: #34406b; }
 .lg-morts .portrait svg { width: 96px; display: block; filter: grayscale(.75); }
 .choix-liste small { display: block; margin-top: 2px; font-size: .88rem; font-weight: 500; }
 
+.lg-amour { background: #a02468; }
+.lg-espion, .scene > .btn { width: 100%; }
+#lg-voix svg { width: 24px; vertical-align: middle; } #lg-voix[aria-pressed=false] { color: var(--doux); }
+
 /* Choisi ! */
 #ecran-choisi { height: 100vh; height: 100dvh; }
 #choisi-zone { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 16px; text-align: center; border-radius: 24px; background: var(--panneau); box-shadow: inset 0 0 0 3px var(--trait); transition: background .3s; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -303,6 +307,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .table { gap: 0; } .tas strong { font-size: 1.6rem; } #message { font-size: 1rem; }
   .commandes { gap: 10px; } .grille2, .grille3 { gap: 8px; }
   .grille2 .btn { font-size: .95rem; padding-inline: 4px; }
+  .reglage { gap: 5px; padding: 8px; } .reglage .lg-icone { width: 32px; } .reglage p strong { font-size: .92rem; } .reglage output { min-width: 24px; }
   .q7-chrono { width: 92px; } .q7-chrono strong { font-size: 2.5rem; } .q7-reponses button { min-height: 66px; font-size: 1rem; }
   .scene > .portrait { width: 150px; } .scene > .portrait svg { width: 100px; }
 }

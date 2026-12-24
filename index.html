@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -107,6 +107,7 @@
 <main id="ecran-loup-garou" class="ecran" hidden>
   <header class="barre">
     <div><button class="petit" data-menu>← Menu</button></div>
+    <button class="rond" id="lg-voix" aria-label="Narrateur"></button>
     <button class="rond" id="lg-voir-regles" aria-label="Voir les règles">?</button>
     <button class="petit" id="lg-terminer">Terminer</button>
   </header>
@@ -220,6 +221,8 @@
       <li><b>Voyante</b> : elle découvre un rôle chaque nuit.</li>
       <li><b>Sorcière</b> : une potion pour protéger, une pour tuer. Une seule par nuit.</li>
       <li><b>Chasseur</b> : s'il meurt, il élimine quelqu'un.</li>
+      <li><b>Cupidon</b> : la première nuit, il forme un couple. Si l'un meurt, l'autre aussi. Un loup et un villageois amoureux gagnent s'ils restent les deux derniers.</li>
+      <li><b>Petite fille</b> : elle peut espionner et voir 3 noms, dont au moins un loup. Une fois sur quatre, elle se fait dévorer.</li>
       <li><b>Le jour</b> : le téléphone annonce les morts, vous débattez et vous votez.</li>
       <li>Un joueur éliminé boit 2 gorgées. Les perdants en boivent 3. Tu peux toujours passer les tiennes.</li>
     </ul>
@@ -238,24 +241,25 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
+<script src="voix.js?v=9"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=8"></script>
-<script src="jeux/purple/dessin.js?v=8"></script>
-<script src="jeux/purple/ecran.js?v=8"></script>
-<script src="jeux/code-rouge/cartes.js?v=8"></script>
-<script src="jeux/code-rouge/regles.js?v=8"></script>
-<script src="jeux/code-rouge/ecran.js?v=8"></script>
-<script src="jeux/choisi/ecran.js?v=8"></script>
-<script src="jeux/undercover/mots.js?v=8"></script>
-<script src="jeux/undercover/regles.js?v=8"></script>
-<script src="jeux/undercover/ecran.js?v=8"></script>
-<script src="jeux/sept-secondes/questions.js?v=8"></script>
-<script src="jeux/sept-secondes/regles.js?v=8"></script>
-<script src="jeux/sept-secondes/ecran.js?v=8"></script>
-<script src="jeux/loup-garou/regles.js?v=8"></script>
-<script src="jeux/loup-garou/ecran.js?v=8"></script>
+<script src="jeux/purple/regles.js?v=9"></script>
+<script src="jeux/purple/dessin.js?v=9"></script>
+<script src="jeux/purple/ecran.js?v=9"></script>
+<script src="jeux/code-rouge/cartes.js?v=9"></script>
+<script src="jeux/code-rouge/regles.js?v=9"></script>
+<script src="jeux/code-rouge/ecran.js?v=9"></script>
+<script src="jeux/choisi/ecran.js?v=9"></script>
+<script src="jeux/undercover/mots.js?v=9"></script>
+<script src="jeux/undercover/regles.js?v=9"></script>
+<script src="jeux/undercover/ecran.js?v=9"></script>
+<script src="jeux/sept-secondes/questions.js?v=9"></script>
+<script src="jeux/sept-secondes/regles.js?v=9"></script>
+<script src="jeux/sept-secondes/ecran.js?v=9"></script>
+<script src="jeux/loup-garou/regles.js?v=9"></script>
+<script src="jeux/loup-garou/ecran.js?v=9"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=8"></script>
+<script src="jeux/liste.js?v=9"></script>
 </body>
 </html>
