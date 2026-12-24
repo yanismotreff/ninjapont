@@ -95,11 +95,11 @@ const memesNinjas = (a, b) => {
 async function choisirJeu(jeu) {
   const encours = jeu.partieEnCours();
   if (encours) {
-    const nouvelle = ninjas.length >= 2 && !memesNinjas(encours.joueurs, ninjas)
+    const nouvelle = ninjas.length >= jeu.minimum && !memesNinjas(encours.joueurs, ninjas)
       && await demander('Les ninjas ont changé. Commencer une nouvelle partie ?');
     return nouvelle ? jeu.lancer() : jeu.reprendre();
   }
-  if (ninjas.length < 2) return afficherJoueurs(jeu);
+  if (ninjas.length < jeu.minimum) return afficherJoueurs(jeu);
   jeu.lancer();
 }
 
@@ -140,12 +140,13 @@ function afficherJoueurs(jeu = null) {
     }));
     return li;
   }));
-  $('aide-joueurs').textContent = ninjas.length < 2
-    ? 'Ajoute au moins 2 ninjas, dans l\'ordre où vous êtes assis.'
+  const minimum = jeu ? jeu.minimum : 2;
+  $('aide-joueurs').textContent = ninjas.length < minimum
+    ? `Il faut au moins ${minimum} ninjas${jeu ? ' pour ce jeu' : ''}. Ajoute-les dans l'ordre où vous êtes assis.`
     : 'Touche un ninja pour le modifier. Mets-les dans l\'ordre où vous êtes assis.';
   $('ajouter').hidden = ninjas.length >= MAX;
   $('tout-supprimer').hidden = !ninjas.length;
-  $('jouer').disabled = !!jeu && ninjas.length < 2;
+  $('jouer').disabled = !!jeu && ninjas.length < minimum;
   $('jouer').textContent = jeu ? 'Jouer' : "C'est prêt";
   montrer('joueurs');
 }

@@ -104,7 +104,7 @@ const Purple = (() => {
     montrer('bilan');
   }
   $('rejouer').onclick = lancer;
-  $('changer').onclick = () => afficherJoueurs(Purple);
+  $('changer').onclick = () => afficherJoueurs(JEUX.find(j => j.lancer === lancer));
 
   $('voir-regles').onclick = () => $('regles').showModal();
 

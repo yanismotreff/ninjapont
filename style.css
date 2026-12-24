@@ -130,3 +130,27 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .carte-jeu strong { font-size: 1.2rem; font-weight: 800; line-height: 1.2; color: var(--texte); }
 .carte-jeu em { font-style: normal; font-weight: 700; color: #ffd34d; }
 #ecran-jeu > .actif { justify-content: center; flex: none; }
+
+/* Code rouge */
+#cr-contenu { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; overflow-wrap: anywhere; }
+#cr-boutons { position: sticky; bottom: 0; padding: 8px 0; background: var(--fond); }
+#cr-boutons:empty { display: none; }
+#cr-contenu > .cr-portrait svg { width: 120px; display: block; }
+#cr-contenu > h2 { font-size: 1.6rem; text-wrap: balance; }
+.cr-carte { width: min(270px, 82%); aspect-ratio: 5/7; max-height: 56vh; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px; border-radius: 18px; border: 10px solid var(--rouge); background: var(--carte); color: #17101f; }
+.cr-carte span { color: #a8152c; font-weight: 800; }
+.cr-carte strong { font-size: 1.4rem; line-height: 1.25; text-wrap: balance; }
+.cr-compte { font-size: 9rem; line-height: 1; font-weight: 900; }
+.cr-choc { font-size: 3rem; line-height: 1.05; font-weight: 900; color: #ff5a70; }
+.cr-tete { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; }
+.cr-tete svg { width: 58px; display: block; }
+.cr-table { width: 100%; display: grid; gap: 8px; }
+.cr-table button { min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 3px solid transparent; background: var(--carte); color: #17101f; font-weight: 700; line-height: 1.25; text-align: left; }
+.cr-table button[aria-pressed=true] { border-color: var(--rouge); background: #ffd9de; }
+.cr-table button:disabled { background: var(--panneau); color: var(--doux); }
+.cr-table em { display: block; font-style: normal; color: #ffd34d; }
+.cr-revelation { width: 100%; list-style: none; padding: 0; display: grid; gap: 8px; text-align: left; }
+.cr-revelation li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: var(--panneau); }
+.cr-revelation svg { width: 46px; display: block; }
+.cr-revelation p { color: var(--doux); }
+.cr-revelation strong { display: block; color: var(--texte); }
