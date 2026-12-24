@@ -103,7 +103,7 @@ const CodeRouge = (() => {
       liste.append(b);
     }
     const tete = element('div', 'cr-tete'), texte = element('div');
-    texte.append(element('h2', '', `Quelle est la carte de ${j.nom} ?`), element('p', 'aide', 'Les autres décident ensemble. J\'ai déjà…'));
+    texte.append(element('h2', '', `Quelle est la carte de ${j.nom}\u00a0?`), element('p', 'aide', 'Les autres décident ensemble. J\'ai déjà…'));
     tete.append(portrait(j), texte);
     remplir([tete, liste], [accuser]);
   }

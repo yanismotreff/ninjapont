@@ -154,3 +154,16 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .cr-revelation svg { width: 46px; display: block; }
 .cr-revelation p { color: var(--doux); }
 .cr-revelation strong { display: block; color: var(--texte); }
+
+/* Choisi ! */
+#ecran-choisi { height: 100vh; height: 100dvh; }
+#choisi-zone { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 16px; text-align: center; border: 2px solid var(--trait); border-radius: 20px; background: var(--panneau); transition: background .3s; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#choisi-titre { font-size: 1.6rem; }
+#choisi-zone p { color: var(--texte); }
+#choisi-titre, #choisi-detail { position: relative; z-index: 1; pointer-events: none; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+.choisi-rond { position: absolute; width: 124px; height: 124px; margin: -62px 0 0 -62px; border-radius: 50%; background: var(--teinte); border: 8px solid #fff; pointer-events: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s; }
+.attente .choisi-rond { animation: battre .6s ease-in-out infinite alternate; }
+.choisi-rond.elu { transform: scale(1.45); }
+.choisi-rond.perdant { transform: scale(.4); opacity: 0; }
+@keyframes battre { to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .attente .choisi-rond { animation: none; } .choisi-rond { transition: none; } }

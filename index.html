@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -90,6 +90,14 @@
   <section id="cr-boutons" class="commandes"></section>
 </main>
 
+<main id="ecran-choisi" class="ecran" hidden>
+  <header class="barre"><h1>Choisi !</h1><button class="petit" data-menu>← Menu</button></header>
+  <section id="choisi-zone">
+    <h2 id="choisi-titre" role="status"></h2>
+    <p id="choisi-detail"></p>
+  </section>
+</main>
+
 <dialog id="editeur" aria-labelledby="titre-editeur">
   <form method="dialog">
     <h2 id="titre-editeur"></h2>
@@ -149,14 +157,15 @@
 </dialog>
 
 <!-- Partie commune -->
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <!-- Un dossier par jeu -->
-<script src="jeux/purple/regles.js?v=3"></script>
-<script src="jeux/purple/ecran.js?v=3"></script>
-<script src="jeux/code-rouge/cartes.js?v=3"></script>
-<script src="jeux/code-rouge/regles.js?v=3"></script>
-<script src="jeux/code-rouge/ecran.js?v=3"></script>
+<script src="jeux/purple/regles.js?v=4"></script>
+<script src="jeux/purple/ecran.js?v=4"></script>
+<script src="jeux/code-rouge/cartes.js?v=4"></script>
+<script src="jeux/code-rouge/regles.js?v=4"></script>
+<script src="jeux/code-rouge/ecran.js?v=4"></script>
+<script src="jeux/choisi/ecran.js?v=4"></script>
 <!-- La liste affichée dans le menu -->
-<script src="jeux/liste.js?v=3"></script>
+<script src="jeux/liste.js?v=4"></script>
 </body>
 </html>
