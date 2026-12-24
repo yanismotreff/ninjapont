@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Ninjapont</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239b4dff' d='M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -21,24 +21,31 @@
   </div>
 </main>
 
+<main id="ecran-menu" class="ecran" hidden>
+  <h1>Ninjapont</h1>
+  <button id="menu-ninjas"><span id="menu-avatars"></span><span id="menu-ninjas-texte"></span></button>
+  <h2>Choisis un jeu</h2>
+  <ul id="menu-jeux"></ul>
+</main>
+
 <main id="ecran-joueurs" class="ecran" hidden>
-  <header class="barre"><h1>Ninjapont</h1><button class="rond" data-regles aria-label="Voir les règles">?</button></header>
+  <header class="barre"><h1>Les ninjas</h1><button class="petit" data-menu>← Menu</button></header>
   <p class="aide" id="aide-joueurs"></p>
   <ol id="liste"></ol>
   <button class="btn contour" id="ajouter">+ Ajouter un ninja</button>
   <button class="lien" id="tout-supprimer">Supprimer tous les ninjas</button>
   <footer class="bas">
-    <button class="btn contour" id="continuer" hidden>Reprendre la partie en cours</button>
     <button class="btn violet" id="jouer">Jouer</button>
   </footer>
 </main>
 
 <main id="ecran-jeu" class="ecran" hidden>
   <header class="barre">
-    <div class="actif"><span id="jeu-avatar"></span><div><h2 id="jeu-nom"></h2><p id="jeu-progres"></p></div></div>
-    <button class="rond" data-regles aria-label="Voir les règles">?</button>
+    <div><button class="petit" data-menu>← Menu</button></div>
+    <button class="rond" id="voir-regles" aria-label="Voir les règles">?</button>
     <button class="petit" id="terminer">Terminer</button>
   </header>
+  <div class="actif"><span id="jeu-avatar"></span><div><h2 id="jeu-nom"></h2><p id="jeu-progres"></p></div></div>
   <section class="table">
     <div id="cartes"></div>
     <p id="message" role="status"></p>
@@ -69,6 +76,7 @@
   <footer class="bas">
     <button class="btn violet" id="rejouer">Rejouer avec les mêmes</button>
     <button class="btn contour" id="changer">Changer les ninjas</button>
+    <button class="btn discret" data-menu>← Retour au menu</button>
   </footer>
 </main>
 
@@ -114,7 +122,12 @@
   </form>
 </dialog>
 
-<script src="jeu.js"></script>
-<script src="app.js"></script>
+<!-- Partie commune -->
+<script src="app.js?v=2"></script>
+<!-- Un dossier par jeu -->
+<script src="jeux/purple/regles.js?v=2"></script>
+<script src="jeux/purple/ecran.js?v=2"></script>
+<!-- La liste affichée dans le menu -->
+<script src="jeux/liste.js?v=2"></script>
 </body>
 </html>

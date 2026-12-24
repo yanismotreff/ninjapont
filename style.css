@@ -113,3 +113,20 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .commandes, .grille2, .grille3 { gap: 8px; }
   .grille2 .btn { font-size: .95rem; padding-inline: 4px; }
 }
+
+/* Menu d'accueil */
+#ecran-menu h1 { font-size: 2.6rem; }
+#menu-ninjas { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 14px; background: none; border: 2px solid var(--trait); border-radius: 14px; font-weight: 700; text-align: left; }
+#menu-avatars { display: flex; flex-wrap: wrap; flex: 1; }
+#menu-avatars:empty { display: none; }
+#menu-avatars svg { width: 34px; }
+#menu-ninjas-texte { flex: none; }
+#menu-jeux { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.carte-jeu { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--panneau); border: 2px solid var(--trait); border-radius: 18px; text-align: left; transition: transform .1s; }
+.carte-jeu:active { transform: scale(.98); }
+.carte-jeu .icone { flex: none; width: 76px; }
+.carte-jeu .icone svg { display: block; width: 100%; }
+.carte-jeu > span:last-child { display: grid; gap: 2px; min-width: 0; color: var(--doux); }
+.carte-jeu strong { font-size: 1.2rem; font-weight: 800; line-height: 1.2; color: var(--texte); }
+.carte-jeu em { font-style: normal; font-weight: 700; color: #ffd34d; }
+#ecran-jeu > .actif { justify-content: center; flex: none; }

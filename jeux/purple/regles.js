@@ -1,5 +1,5 @@
 // LES RÈGLES DU JEU (aucun affichage ici, seulement la logique)
-const Jeu = (() => {
+const ReglesPurple = (() => {
   const COULEURS = ['coeur', 'carreau', 'pique', 'trefle'];
   const estRouge = c => c.couleur === 'coeur' || c.couleur === 'carreau';
   const nom = c => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A' }[c.valeur] || String(c.valeur));
@@ -95,4 +95,4 @@ const Jeu = (() => {
 
   return { estRouge, nom, paquetNeuf, nouvellePartie, reference, peutPasser, verifier, jouer, reprendre, passer };
 })();
-if (typeof module !== 'undefined') module.exports = Jeu;
+if (typeof module !== 'undefined') module.exports = ReglesPurple;

@@ -1,4 +1,4 @@
-// L'AFFICHAGE : les écrans, les boutons et les ninjas
+// LA PARTIE COMMUNE À TOUS LES JEUX : le menu, les ninjas, la mémoire
 const $ = id => document.getElementById(id);
 const MAX = 12;
 
@@ -44,9 +44,7 @@ function ninjaAuHasard() {
 
 // ---------- Écrans ----------
 let ninjas = memoire.lire('ninjas') || [];
-let partie = memoire.lire('partie');
-let animation = false;
-let minuterie;
+let jeuChoisi = null;   // le jeu à lancer après la création des ninjas
 
 function montrer(nom) {
   for (const e of document.querySelectorAll('.ecran')) e.hidden = e.id !== 'ecran-' + nom;
@@ -61,7 +59,49 @@ function demander(texte) {
     d.showModal();
   });
 }
-for (const b of document.querySelectorAll('[data-regles]')) b.onclick = () => $('regles').showModal();
+for (const b of document.querySelectorAll('[data-menu]')) b.onclick = afficherMenu;
+const gorgees = n => `${n} gorgée${n > 1 ? 's' : ''}`;
+
+// ---------- Menu d'accueil ----------
+// Les cartes sont créées toutes seules à partir de la liste dans jeux/liste.js
+function afficherMenu() {
+  $('menu-jeux').replaceChildren(...JEUX.map(jeu => {
+    const li = document.createElement('li');
+    const b = bouton('carte-jeu', '', '', () => choisirJeu(jeu));
+    b.removeAttribute('aria-label');
+    const icone = document.createElement('span'), texte = document.createElement('span');
+    const nom = document.createElement('strong'), detail = document.createElement('span');
+    icone.className = 'icone'; icone.innerHTML = jeu.icone;
+    nom.textContent = jeu.nom; detail.textContent = jeu.description;
+    texte.append(nom, detail);
+    if (jeu.partieEnCours()) {
+      const e = document.createElement('em');
+      e.textContent = 'Partie en cours';
+      texte.append(e);
+    }
+    b.append(icone, texte); li.append(b);
+    return li;
+  }));
+  $('menu-avatars').innerHTML = ninjas.map(dessiner).join('');
+  $('menu-ninjas-texte').textContent = ninjas.length ? 'Modifier les ninjas' : 'Créer vos ninjas';
+  montrer('menu');
+}
+$('menu-ninjas').onclick = () => afficherJoueurs();
+
+const memesNinjas = (a, b) => {
+  const resume = l => JSON.stringify(l.map(n => [n.nom, n.couleur, n.yeux, n.accessoire]));
+  return resume(a) === resume(b);
+};
+async function choisirJeu(jeu) {
+  const encours = jeu.partieEnCours();
+  if (encours) {
+    const nouvelle = ninjas.length >= 2 && !memesNinjas(encours.joueurs, ninjas)
+      && await demander('Les ninjas ont changé. Commencer une nouvelle partie ?');
+    return nouvelle ? jeu.lancer() : jeu.reprendre();
+  }
+  if (ninjas.length < 2) return afficherJoueurs(jeu);
+  jeu.lancer();
+}
 
 // ---------- 18 ans ----------
 $('ninjas-accueil').innerHTML = [
@@ -69,20 +109,22 @@ $('ninjas-accueil').innerHTML = [
   { couleur: 'violet', yeux: 'normal', accessoire: 'sabre' },
   { couleur: 'bleu', yeux: 'clin', accessoire: 'chapeau' },
 ].map(dessiner).join('');
-$('age-oui').onclick = () => { memoire.ecrire('majeur', true); afficherJoueurs(); };
+$('age-oui').onclick = () => { memoire.ecrire('majeur', true); afficherMenu(); };
 $('age-non').onclick = () => {
   $('texte-age').textContent = 'Désolé, ce jeu est réservé aux adultes. À plus tard !';
   $('boutons-age').hidden = true;
 };
 
 // ---------- Liste des joueurs ----------
-function garderNinjas() { memoire.ecrire('ninjas', ninjas); afficherJoueurs(); }
+function garderNinjas() { memoire.ecrire('ninjas', ninjas); afficherJoueurs(jeuChoisi); }
 function bouton(classe, contenu, titre, action) {
   const b = document.createElement('button');
   b.className = classe; b.textContent = contenu; b.setAttribute('aria-label', titre); b.onclick = action;
   return b;
 }
-function afficherJoueurs() {
+// Avec un jeu : on le lance ensuite. Sans jeu : on revient au menu.
+function afficherJoueurs(jeu = null) {
+  jeuChoisi = jeu;
   $('liste').replaceChildren(...ninjas.map((n, i) => {
     const li = document.createElement('li');
     const m = bouton('modifier', '', 'Modifier ' + n.nom, () => ouvrirEditeur(i));
@@ -103,18 +145,15 @@ function afficherJoueurs() {
     : 'Touche un ninja pour le modifier. Mets-les dans l\'ordre où vous êtes assis.';
   $('ajouter').hidden = ninjas.length >= MAX;
   $('tout-supprimer').hidden = !ninjas.length;
-  $('jouer').disabled = ninjas.length < 2;
-  $('jouer').textContent = partie ? 'Nouvelle partie' : 'Jouer';
-  $('continuer').hidden = !partie;
+  $('jouer').disabled = !!jeu && ninjas.length < 2;
+  $('jouer').textContent = jeu ? 'Jouer' : "C'est prêt";
   montrer('joueurs');
 }
 $('ajouter').onclick = () => ouvrirEditeur(-1);
 $('tout-supprimer').onclick = async () => {
   if (await demander('Supprimer tous les ninjas ?')) { ninjas = []; garderNinjas(); }
 };
-$('continuer').onclick = () => afficherJeu();
-$('jouer').onclick = lancer;
-function lancer() { partie = Jeu.nouvellePartie(ninjas); garderPartie(); afficherJeu(); }
+$('jouer').onclick = () => jeuChoisi ? jeuChoisi.lancer() : afficherMenu();
 
 // ---------- Création d'un ninja ----------
 let brouillon, position;
@@ -157,107 +196,8 @@ $('editeur').querySelector('form').onsubmit = () => {
   garderNinjas();
 };
 
-// ---------- La partie ----------
-const SIGNES = { coeur: '♥', carreau: '♦', pique: '♠', trefle: '♣' };
-const ETOILE = '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fffaf2" fill-rule="evenodd" d="M50 2 62 38 98 50 62 62 50 98 38 62 2 50 38 38zM50 42a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></svg>';
-const gorgees = n => `${n} gorgée${n > 1 ? 's' : ''}`;
-const garderPartie = () => memoire.ecrire('partie', partie);
-
-function dessinerCartes(anime) {
-  $('cartes').innerHTML = partie.tirees.length
-    ? partie.tirees.map(c => `<div class="carte${anime ? ' tourne' : ''}"><div class="face${Jeu.estRouge(c) ? ' r' : ''}"><div><b>${Jeu.nom(c)}</b><i>${SIGNES[c.couleur]}\uFE0E</i></div></div><div class="dos">${ETOILE}</div></div>`).join('')
-    : `<div class="carte"><div class="dos">${ETOILE}</div></div>`;
-}
-function afficherJeu(message = '') {
-  clearTimeout(minuterie);
-  animation = false;
-  dessinerCartes(false);
-  actualiser(message);
-  montrer('jeu');
-}
-function actualiser(message) {
-  const joueur = partie.joueurs[partie.tour];
-  const suivant = partie.joueurs[(partie.tour + 1) % partie.joueurs.length];
-  const perdu = partie.phase === 'perdu', libre = Jeu.peutPasser(partie), ref = Jeu.reference(partie);
-  $('jeu-avatar').innerHTML = dessiner(joueur);
-  $('jeu-nom').textContent = joueur.nom;
-  $('jeu-progres').textContent = perdu ? 'Perdu !' : libre ? 'Tu peux passer' : `Réussites : ${partie.bonnes}/2`;
-  $('message').textContent = message;
-  $('tas-nombre').textContent = partie.tas.length;
-  $('tas-mot').textContent = `gorgée${partie.tas.length > 1 ? 's' : ''} dans le tas`;
-  $('choix').hidden = perdu;
-  $('perdu').hidden = !perdu;
-  $('perdu-titre').textContent = `${joueur.nom} boit ${gorgees(partie.tas.length)}`;
-  $('passer').hidden = !libre;
-  $('passer').textContent = `Passer la main à ${suivant.nom}`;
-  for (const b of document.querySelectorAll('[data-choix]')) {
-    const c = b.dataset.choix, compare = c === 'plus' || c === 'moins';
-    b.disabled = compare && !ref;
-    if (compare) b.textContent = (c === 'plus' ? 'Plus' : 'Moins') + (ref ? ` que ${Jeu.nom(ref)} ${SIGNES[ref.couleur]}\uFE0E` : '');
-  }
-}
-for (const b of document.querySelectorAll('[data-choix]')) b.onclick = () => {
-  if (animation) return;
-  const choix = b.dataset.choix;
-  const gagne = Jeu.jouer(partie, choix);
-  if (gagne === null) return;
-  garderPartie();
-  animation = true;
-  $('message').textContent = '';
-  dessinerCartes(true);
-  for (const x of document.querySelectorAll('[data-choix], #passer')) x.disabled = true;
-  minuterie = setTimeout(() => {
-    animation = false;
-    $('passer').disabled = false;
-    actualiser(gagne ? (choix === 'purple' ? 'Purple ! Joli coup' : auHasard(['Bien vu !', 'Gagné !', 'Bien joué !'])) : 'Raté !');
-  }, choix === 'purple' ? 1050 : 650);
-};
-$('passer').onclick = () => {
-  if (animation || !Jeu.passer(partie)) return;
-  garderPartie();
-  afficherJeu(`À toi, ${partie.joueurs[partie.tour].nom} !`);
-};
-$('bu').onclick = $('sans-boire').onclick = () => {
-  Jeu.reprendre(partie); garderPartie();
-  afficherJeu('On repart à zéro, rejoue !');
-};
-$('terminer').onclick = async () => {
-  if (await demander('Terminer la partie ?')) afficherBilan();
-};
-
-// ---------- Le bilan ----------
-function afficherBilan() {
-  clearTimeout(minuterie);
-  const prix = [
-    ['record', 'Le maître ninja', n => `${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} de suite`],
-    ['pire', 'La plus grosse chute', n => `une pénalité de ${gorgees(n)}`],
-    ['purples', 'Le roi du purple', n => `${n} purple${n > 1 ? 's' : ''} réussi${n > 1 ? 's' : ''}`],
-  ];
-  $('bilan').replaceChildren();
-  for (const [cle, titre, detail] of prix) {
-    const max = Math.max(...partie.joueurs.map(j => j[cle]));
-    if (!max) continue;
-    const gagnants = partie.joueurs.filter(j => j[cle] === max);
-    const li = document.createElement('li'), p = document.createElement('p'), fort = document.createElement('strong');
-    li.innerHTML = dessiner(gagnants[0]);
-    fort.textContent = gagnants.map(j => j.nom).join(', ');
-    p.append(titre, fort, detail(max));
-    li.append(p);
-    $('bilan').append(li);
-  }
-  if (!$('bilan').children.length) {
-    const li = document.createElement('li');
-    li.textContent = 'Aucune carte tirée, rien à raconter pour cette fois.';
-    $('bilan').append(li);
-  }
-  partie = null;
-  memoire.effacer('partie');
-  $('rejouer').disabled = ninjas.length < 2;
-  montrer('bilan');
-}
-$('rejouer').onclick = lancer;
-$('changer').onclick = afficherJoueurs;
-
-// ---------- Démarrage ----------
-if (!memoire.lire('majeur')) montrer('age');
-else afficherJoueurs();
+// ---------- Démarrage (quand tous les jeux sont chargés) ----------
+document.addEventListener('DOMContentLoaded', () => {
+  if (!memoire.lire('majeur')) montrer('age');
+  else afficherMenu();
+});
